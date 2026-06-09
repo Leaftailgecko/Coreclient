@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Core Client — Minecraft Launcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #cc2222;
+      --red-bright: #e03333;
+      --bg: #080808;
+      --card: #111;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0f0f0;
+      --muted: #888;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--red);
+    }
+    .nav-logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(204,34,34,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(204,34,34,0.1);
+      border: 1px solid rgba(204,34,34,0.25);
+      color: var(--red);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(52px, 8vw, 90px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    h1 span { color: var(--red); }
+    .hero-sub {
+      max-width: 520px;
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #991a1a, #cc2222 50%, #e03333);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 14px 32px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(204,34,34,0.35);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(204,34,34,0.55);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 28px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.15);
+      color: var(--text);
+    }
+    .dl-note {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.04em;
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(204,34,34,0.2);
+      transform: translateY(-2px);
+    }
+    .fc-icon {
+      width: 40px; height: 40px;
+      background: rgba(204,34,34,0.08);
+      border: 1px solid rgba(204,34,34,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .fc-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .fc-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* INSTALL STEPS */
+    .install {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .steps { display: flex; flex-direction: column; gap: 16px; }
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      width: 30px; height: 30px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .step-body { font-size: 13px; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: #333;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    footer a { color: #555; text-decoration: none; }
+    footer a:hover { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CORE <span>CLIENT</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/YOUR_USERNAME/core-client/releases/latest" target="_blank">Download</a>
+    <a href="https://github.com/YOUR_USERNAME/core-client" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">v1.0.0 — FREE &amp; OPEN SOURCE</div>
+  <h1><span>CORE</span> CLIENT</h1>
+  <p class="hero-sub">A high-performance Minecraft launcher with built-in mods, PvP tools, and a custom HUD. No commands. No setup. Just download and play.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="https://github.com/YOUR_USERNAME/core-client/releases/latest" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      DOWNLOAD FOR WINDOWS
+    </a>
+    <a class="btn-secondary" href="https://github.com/YOUR_USERNAME/core-client" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      View Source
+    </a>
+  </div>
+  <p class="dl-note">Windows 10/11 · Free forever · No account required to download</p>
+</section>
+
+<section id="features">
+  <div class="features">
+    <div class="feature-card">
+      <div class="fc-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="fc-title">Performance Mods Built-In</div>
+      <div class="fc-body">Sodium, FerriteCore, Starlight and more ship pre-installed. Enable them with one click — no manual mod installation.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+      </div>
+      <div class="fc-title">PvP Tools</div>
+      <div class="fc-body">Combo counter, reach display, CPS meter, 1.7 animations, custom crosshair — everything competitive players need.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="fc-title">Custom HUD</div>
+      <div class="fc-body">Drag-and-drop HUD modules for FPS, ping, coordinates, armor status, TNT countdowns and more. Fully configurable in-game.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="fc-title">Free Forever</div>
+      <div class="fc-body">No subscription, no premium tier, no paywalls. Core Client is open source and will always be free to download and use.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+      </div>
+      <div class="fc-title">Auto-Updates</div>
+      <div class="fc-body">New versions download silently in the background. You get a notification when it's ready — no re-downloading manually.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+      <div class="fc-title">Multiple Versions</div>
+      <div class="fc-body">Launch 1.8.9 for PvP classics, 1.20.4, or 1.21.4 — switch versions in one click without juggling separate installations.</div>
+    </div>
+  </div>
+</section>
+
+<section id="install" style="padding-top: 20px">
+  <div class="install">
+    <p class="section-label">GETTING STARTED</p>
+    <h2>Three Steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Download the installer</div>
+          <div class="step-body">Click the download button above. It's a single <code>.exe</code> file — about 80MB.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Run it</div>
+          <div class="step-body">Double-click the installer. If Windows shows a SmartScreen warning, click <strong>More info → Run anyway</strong>. It installs in about 5 seconds and adds a desktop shortcut.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Sign in and play</div>
+          <div class="step-body">Open Core Client from your desktop. Sign in with Microsoft (or play offline), pick your mods, and hit Launch.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Core Client &nbsp;·&nbsp; <a href="https://github.com/YOUR_USERNAME/core-client" target="_blank">GitHub</a> &nbsp;·&nbsp; Not affiliated with Mojang or Microsoft</p>
+</footer>
+
+</body>
+</html>

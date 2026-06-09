@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "core-titlescreen",
+  "version": "${version}",
+  "name": "Core Client Title Screen",
+  "description": "Custom title screen UI for Core Client",
+  "authors": ["Core Client"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.coreclient.titlescreen.CoreTitleScreenMod"]
+  },
+  "mixins": ["core-titlescreen.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": ">=1.20.0",
+    "java": ">=21"
+  }
+}
